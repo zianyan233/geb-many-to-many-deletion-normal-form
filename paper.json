@@ -1,0 +1,52 @@
+{
+  "title": "A deletion normal form for many-to-many matching",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0, Mathlib v4.36.0: one portable module, 19 standard-axiom checks. Generated-menu existence and preservation, greatest fixed point, set-blocking characterization, split witnesses, finite cycles and interval cuts. Agent aggregation, ordinal scheduling, quota specialization, translation of opposite comparisons and examples on paper. Independent Python checks on 1,225 ordered three-contract markets and finite examples.",
+  "problemSources": [
+    {
+      "label": "Gutin, Neary and Yeo, Games and Economic Behavior 141 (2023), 529–547, §5 p. 541, unnumbered many-to-many question",
+      "url": "https://findresearcher.sdu.dk/ws/portalfiles/portal/238569725/1_s2.0_S0899825623001033_main.pdf#page=14"
+    },
+    {
+      "label": "Unique stable matchings, Theorem 1, p. 536",
+      "url": "https://doi.org/10.1016/j.geb.2023.07.010"
+    },
+    {
+      "label": "Hatfield and Kominers, Games and Economic Behavior 101 (2017), 78–97, Definition 2",
+      "url": "https://doi.org/10.1016/j.geb.2016.01.002"
+    },
+    {
+      "label": "Danilov and Koshevoy, Stable sets of contracts in two-sided markets",
+      "url": "https://arxiv.org/abs/2108.06786"
+    },
+    {
+      "label": "Bonifacio et al., Cycles to compute the full set of many-to-many stable matchings",
+      "url": "https://doi.org/10.1016/j.mathsocsci.2022.03.001"
+    },
+    {
+      "label": "Bonifacio et al., RedNIE 99, §3, Theorem 1 (interval reduction)",
+      "url": "https://rednie.eco.unc.edu.ar/files/DT/99.pdf#page=9"
+    },
+    {
+      "label": "Danilov and Shamkanov, A short way to stability, Lemmas 1–2",
+      "url": "https://arxiv.org/abs/2511.16104v2"
+    },
+    {
+      "label": "Lehmann, Revealed Preferences for Matching with Contracts, §7.1 (2)",
+      "url": "https://arxiv.org/pdf/1908.08823#page=12"
+    },
+    {
+      "label": "Gutin, Neary and Yeo, Finding all stable matchings with assignment constraints",
+      "url": "https://doi.org/10.1016/j.geb.2024.09.004"
+    }
+  ],
+  "scope": "[Gutin, Neary and Yeo, §5, p. 541](https://findresearcher.sdu.dk/ws/portalfiles/portal/238569725/1_s2.0_S0899825623001033_main.pdf#page=14). For arbitrary bilateral contract sets, substitutes, set IRC and blocking by sets of new contracts, every exhaustive batch order preserves the entire stable family and computes the greatest fixed menu. Uniqueness is equivalent to full acceptance and to a sink in every nonempty induced rejection subgraph (acyclicity for finite menus). Smaller fixed menus encode stable intervals. This gives another proof of known stable existence and a contract-menu derivation of an interval reduction known in preference models. No priority claim; not unrestricted complementarities or every core notion."
+}

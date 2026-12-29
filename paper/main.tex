@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.32in}
+\setlength{\oddsidemargin}{.09in}
+\setlength{\textheight}{9.1in}
+\setlength{\topmargin}{-.70in}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wc}{W_C}
+\newcommand{\wD}{W_D}
+\newcommand{\st}{\mathcal S}
+\newcommand{\sub}{\subseteq}
+\title{A deletion normal form for\\ many-to-many matching}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A contract can be attractive to a buyer at one stable outcome and to
+its seller at another. We show that exactly the contracts with these
+two witnesses survive a bilateral deletion procedure. This gives a
+many-to-many answer to the uniqueness question of Gutin, Neary and Yeo
+for stability against sets of new contracts under substitutes and
+set-form irrelevance of rejected contracts. Every intermediate market
+has the original stable outcomes. Uniqueness is equivalent both to
+joint acceptance of the entire normal form and, in finite markets, to
+acyclicity of its rejection graph. For arbitrary contract sets the exact
+condition is that every nonempty induced subgraph has a sink. We give
+another proof of known stable existence. Unlike reductions that
+start from two computed stable outcomes, the procedure finds the
+greatest fixed menu directly. The other fixed menus encode stable
+intervals. No law of aggregate demand or finite rejection witnesses
+are needed. We make no priority claim.
+\end{abstract}
+
+\section{Which part of the one-to-one theorem survives?}
+
+Gutin, Neary and Yeo \cite[Theorem 1, p.~536]{gny} characterize a
+unique stable matching by acyclicity after iterated deletion of
+unattractive alternatives (IDUA), or equivalently by singleton lists
+in the reduced balanced complete market. In Section~5, p.~541, after
+discussing many-to-one markets, they ask:
+\begin{quote}
+Thus, if and how our uniqueness result carries over to many-to-many
+matching markets is an open problem.
+\end{quote}
+They explicitly leave the stability convention open. We take the
+contract notion of Hatfield and Kominers \cite{hk}, including the
+possibility of several contracts between the same two agents.
+This specifies a domain for the open-ended question, not a claim
+about all definitions of the core. The answer has two parts. A list must collapse to
+an acceptable \emph{roster}, not a singleton. And the comparisons
+that matter are rejections, not all rankings of pairs of partners.
+
+For example, put two buyers and two sellers on a complete square,
+with quota two and all partners acceptable. At each corner rank the
+next edge above the previous edge clockwise. The raw comparisons form
+a cycle, yet every contract can be taken and every missing contract
+blocks. All four contracts must survive any deletion preserving the
+unique outcome. Thus ordinary partner comparisons cannot give the
+desired equivalence, even for responsive preferences.
+
+\newpage\section{The test and the theorem}
+
+Let $X$ be any set of bilateral contracts with a buyer and a seller
+specified for each. Each agent chooses a subset of the offered incident
+contracts. Write $C(U)$ and $D(U)$ for the unions of the buyers' and
+sellers' choices from $U\sub X$. For either side $E$ assume
+\begin{align*}
+ E(V)\cap U &\sub E(U) && (U\sub V),\\
+ E(U)&=E(V) && (E(V)\sub U\sub V).
+\end{align*}
+These are substitutes and set-form IRC. Agent-level versions imply
+both displays by restriction to each agent's incident contracts.
+No preferences over bundles need be specified. Write
+\[
+ W_E(P)=\{x\in X:x\in E(P\cup\{x\})\}.
+\]
+In particular $E(P)=P\cap W_E(P)$ and $W_E$ reverses inclusion.
+
+An outcome $S\sub U$ is stable in $U$ if $C(S)=D(S)=S$ and no
+nonempty $Z\sub U\setminus S$ satisfies
+$Z\sub C(S\cup Z)\cap D(S\cup Z)$. By substitutes, each member of
+such a $Z$ would block on its own. Thus the second condition is
+\begin{equation}\label{nb}
+ U\cap\wc(S)\cap\wD(S)\sub S .
+\end{equation}
+Let $\st$ be the stable outcomes in $X$. There is no assertion here
+about coalitions that can coordinate the withdrawal of old contracts
+before testing new ones.
+
+\paragraph{Deletion.}
+Start at $U=X$. Offer each side the opposite side's current picks,
+testing each contract separately against that background. Set
+\begin{equation}\label{test}
+ T(U)=\wc(D(U))\cap \wD(C(U)).
+\end{equation}
+Delete any nonempty subset of $U\setminus T(U)$. At limits take
+intersections. Stop when $U\sub T(U)$. The test in \eqref{test} is
+deliberately taken on all of $X$; we will prove it never brings a
+deleted contract back into consideration.
+
+\paragraph{Graph.}
+On the contracts of $U$ draw a buyer arc $x\to y$ if they have the
+same buyer and for some $H\sub U$,
+\[
+ C(H)=H,\qquad x\notin\wc(H),\qquad y\in H.
+\]
+Draw seller arcs with $D$ instead. One can restrict $H$ to the
+incident contracts of the relevant agent by locality. The arc records
+membership in a roster that excludes $x$; it does not assert that
+$y$ alone displaces $x$. There are no loops. The graph is defined
+without knowing any stable outcome.
+
+\begin{theorem}\label{main}
+For every such market, every exhaustive deletion order gives the
+same terminal menu $N$. At every stage, including limits, the stable
+outcomes are exactly $\st$. Both $C(N)$ and $D(N)$ are stable, and
+\begin{equation}\label{witness}
+ N=\left(\bigcup_{S\in\st}\wc(S)\right)
+       \cap\left(\bigcup_{S\in\st}\wD(S)\right).
+\end{equation}
+Moreover $N$ is the greatest fixed point of $T$ under inclusion.
+The equivalent conditions are:
+\par\noindent (1) There is exactly one stable outcome.\\
+(2) $C(N)=D(N)=N$.\\
+(3) Every nonempty subset of $N$ has a vertex with no outgoing arc
+to that subset.\par
+For finite $N$, condition 3 is equivalent to absence of directed cycles.
+\end{theorem}
+
+\section{Why previously deleted contracts stay out}
+
+\begin{lemma}\label{shield}
+For all $P,Q\sub X$,
+\[
+ C(P)\sub Q\ \Longrightarrow\ \wc(Q)\sub\wc(P),
+ \qquad
+ P\cap\wc(Q)\sub Q\ \Longrightarrow\ \wc(Q)\sub\wc(P).
+\]
+Both statements hold for $D$ as well.
+\end{lemma}
+\begin{proof}
+For the first implication consider $P\cup Q\cup\{x\}$. Any chosen item
+outside $Q\cup\{x\}$ would be chosen in $P$, a contradiction. IRC
+therefore gives the choice from $Q\cup\{x\}$ on the large menu.
+If it includes $x$, substitutes retain $x$ on $P\cup\{x\}$.
+For the second implication, any $y\in C(P\cup Q)\setminus Q$ belongs
+to $P\cap\wc(Q)$ by substitutes, which is impossible. Apply the first
+implication with $P\cup Q$ in place of $P$, then shrink to $P$.
+\end{proof}
+
+\begin{lemma}\label{relative}
+If $S$ is stable in $U$, then
+$\wc(S)\sub\wc(D(U))$ and $\wD(S)\sub\wD(C(U))$.
+In particular $S\sub T(U)$. If $T(U)\sub U$, then $S\in\st$.
+\end{lemma}
+\begin{proof}
+Since $D(U)\sub U\cap\wD(S)$, \eqref{nb} gives
+$D(U)\cap\wc(S)\sub S$. Apply the second implication of
+Lemma~\ref{shield}, and interchange the sides. Both sides want
+every member of $S$. Any global single blocker would also belong to
+$T(U)$, hence would be a blocker in $U$ if $T(U)\sub U$.
+\end{proof}
+
+The difficulty is that opposite-side picks need not increase as the
+menu shrinks. To control their losses, write $U\preceq V$ if $V\sub U$
+and
+\begin{equation}\label{guard}
+ D(U)\cap\wc(D(V))\sub D(V),\qquad
+ C(U)\cap\wD(C(V))\sub C(V).
+\end{equation}
+In words, any old seller pick still wanted by buyers against the new
+seller picks must itself be a new seller pick, and conversely with
+sides exchanged. By Lemma~\ref{shield},
+$\wc(D(V))\sub\wc(D(U))$ and likewise on the other side. Hence
+$T(V)\sub T(U)$. These inclusions also give transitivity: for
+$U\preceq V\preceq R$, a member of $D(U)$ wanted against $D(R)$
+is wanted against $D(V)$, so belongs first to $D(V)$ and then to
+$D(R)$. Reflexivity and antisymmetry are immediate.
+
+\begin{lemma}\label{step}
+If $T(U)\sub V\sub U$, then $U\preceq V$.
+\end{lemma}
+\begin{proof}
+Every member of $C(D(U))$ passes the buyer test and, being in $D(U)$,
+also passes the seller test. It belongs to $V$ and therefore to
+$D(V)$ by substitutes. By Lemma~\ref{shield},
+$\wc(D(V))\sub\wc(D(U))$. Hence a member of $D(U)$ wanted against
+$D(V)$ passes both tests too. It likewise lies in $D(V)$. This is
+the first half of \eqref{guard}; the other half is symmetric.
+\end{proof}
+
+\begin{lemma}\label{limit}
+For any $\preceq$-chain $\mathcal F$, its intersection $L$ is an
+upper bound in $\preceq$.
+\end{lemma}
+\begin{proof}
+Let $H=\bigcup_{U\in\mathcal F}D(U)$. We claim $C(H)\sub D(L)$.
+Take $y\in C(H)$ and choose $U$ with $y\in D(U)$. For any later
+$V$ in the chain, $y\in\wc(D(V))$ since $D(V)\sub H$. By
+\eqref{guard}, $y\in D(V)$. Every earlier menu contains $U$, so
+$y\in L$ and substitutes give $y\in D(L)$. The claim and
+Lemma~\ref{shield} imply $\wc(D(L))\sub\wc(H)$. Consequently
+\[
+ D(U)\cap\wc(D(L))\sub H\cap\wc(H)=C(H)\sub D(L).
+\]
+Interchanging the sides proves the other half. This argument uses
+the union of historical offers, not continuity of choice at a limit.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+\paragraph{A bound that needs no history.}
+If $V\sub U$ and $T(V)\sub V$, then $U\preceq V$. Indeed any
+$x\in D(U)\cap\wc(D(V))$ also belongs to $\wD(C(V))$ by
+$C(V)\sub U$. Thus $x\in T(V)\sub V$, so $x\in D(V)$ by
+substitutes. Exchange the sides to obtain the other inclusion.
+In particular
+\begin{equation}\label{bound}
+ V\sub U,\quad T(V)\sub V\quad\Longrightarrow\quad T(V)\sub T(U).
+\end{equation}
+This is not a monotonicity assumption on arbitrary pairs of menus.
+
+At the initial menu $T(X)\sub X$. If $T(U)\sub U$ and $V$ is the
+next menu, Lemma~\ref{step} gives $T(V)\sub T(U)\sub V$. At a limit
+$L$, Lemma~\ref{limit} gives $T(L)\sub T(U)\sub U$ for every earlier
+$U$, so $T(L)\sub L$. Thus the menus form a chain, and the invariant
+holds throughout. Every originally stable outcome remains a subset
+of each menu by Lemma~\ref{relative} and intersection at limits.
+It remains stable there by restriction. Conversely the last sentence
+of that lemma excludes new stable outcomes.
+
+A run that continues whenever possible must terminate: otherwise
+strict successors would give distinct subsets of $X$ along an ordinal
+of cardinality greater than $|\mathcal P(X)|$. In particular one can
+always delete all failures at once. Equivalently, close the initial
+menu under steps and chain intersections. The preceding invariants
+hold on this closure by induction on generation, and
+Lemma~\ref{limit} and Zorn's lemma give a maximal generated menu.
+Such a menu must be terminal. This latter formulation avoids ordinal
+recursion in the formal proof.
+
+\paragraph{Why the greatest fixed point?}
+Fix any $V$ with $T(V)=V$, whether generated or not. If $V\sub U$,
+then $V=T(V)\sub T(U)$ by \eqref{bound}, so no step can touch $V$.
+Containment passes through intersections. Every terminal menu is
+itself fixed and contains every fixed menu. This proves both maximality
+under inclusion in the strong sense of a greatest element and
+independence of the deletion schedule.
+
+\paragraph{The two outcomes.}
+At any terminal menu $N$ we have $T(N)=N$. Put $A=C(N)$ and $B=D(N)$.
+Then $C(A)=A$ by substitutes and $A\sub N\sub\wD(A)$ gives
+$D(A)=A$. Any missing contract wanted by both sides at $A$ belongs
+to $N$: indeed $\wc(A)\sub\wc(N)\sub\wc(B)$ by Lemma~\ref{shield}
+and inclusion reversal, and $\wc(B)\cap\wD(A)=N$. But on $N$,
+membership in $\wc(N)$ already implies membership in $A$. Thus $A$
+is stable. The symmetric argument gives stability of $B$.
+
+For every $S\in\st$, Lemma~\ref{relative} at $N$ gives
+$\wc(S)\sub\wc(B)$ and $\wD(S)\sub\wD(A)$. Both bounds are attained,
+which proves \eqref{witness} independently of the order. The two unions cannot in general be replaced by a union of intersections.
+
+\paragraph{Collapse and the graph.}
+If the stable outcome is unique then $A=B=S$ and
+$N=\wc(S)\cap\wD(S)=S$. Conversely, if both sides choose all of
+$N$, any stable proper subset would be blocked by every omitted item
+by substitutes. Also in this case the graph has no arcs: each side
+takes every subset of $N$.
+
+Suppose instead that
+$R=(N\setminus A)\cup(N\setminus B)$ is nonempty. Take $x\in N\setminus A$.
+Then $x\notin\wc(A)$ by Lemma~\ref{shield}, but $x\in\wc(B)$.
+If every member of $A$ incident to the buyer of $x$ lay in $B$,
+substitutes and locality would give $x\in\wc(A)$. Thus some such
+$y$ lies in $A\setminus B$. The roster $H=A$ certifies a buyer arc
+$x\to y$ within $R$. A seller rejection gives a seller arc by the
+same argument. Hence $R$ has no sink. In a finite graph, following
+arcs inside a nonempty sinkless subset repeats a vertex; conversely
+the vertices of a directed cycle give such a subset. This completes
+the proof. \hfill$\square$
+
+\section{What the smaller fixed menus mean}
+
+The stop test $U\sub T(U)$ alone is not the fixed point equation.
+Even equality need not certify that a menu is the output from $X$.
+For example, any stable $S$ satisfies $T(S)=S$; when there are two
+stable outcomes neither is the greatest fixed menu.
+
+For stable $A,S$ write $A\succeq_C S$ if $C(A\cup S)=A$ and use
+the analogous convention for $D$. This is the unanimous choice
+comparison (Blair order). We need the following elementary test:
+\begin{equation}\label{order}
+ A\succeq_C S\quad\Longleftrightarrow\quad S\sub\wD(A).
+\end{equation}
+In fact, if $A\sub V\sub\wD(A)$, every $x\in C(V)$ lies in
+$\wc(A)\cap\wD(A)=A$ by substitutes, so IRC gives $C(V)=A$.
+Apply this to $V=A\cup S$ for the reverse implication. For the
+forward one, $A=C(A\cup S)\sub\wc(S)$, so
+$A\cap\wD(S)\sub S$ by stability. Lemma~\ref{shield} yields
+$S\sub\wD(S)\sub\wD(A)$. Interchanging the two sides and using
+$A\sub\wc(S)$ also gives $S\succeq_D A$; by symmetry the comparisons
+are opposite. This is the familiar polarization of stable outcomes
+\cite[Lemma 2]{d}.
+
+\begin{theorem}\label{interval}
+All fixed menus of $T$ correspond bijectively to ordered stable pairs
+$(A,B)$ with $A\succeq_C B$. The inverse maps are
+\[
+ U\longmapsto (C(U),D(U)),\qquad
+ (A,B)\longmapsto K(A,B)=\wc(B)\cap\wD(A).
+\]
+The stable outcomes in $K(A,B)$ are precisely the globally stable
+$S$ satisfying $A\succeq_C S\succeq_C B$.
+\end{theorem}
+\begin{proof}
+The two-outcome argument used only $T(U)=U$. Its stable picks
+$A,B$ satisfy $C(A\cup B)=A$ and $D(A\cup B)=B$ by IRC, and their
+cut is $T(U)=U$. Conversely, by \eqref{order} and its dual both
+endpoints lie inside the cut, in the sense that $A\cup B\sub K(A,B)$.
+Since $A\sub K(A,B)\sub\wD(A)$ the choice observation above
+recovers $A$; its dual recovers $B$, hence the cut is fixed. By Lemma~\ref{relative}, stability
+in a fixed menu is exactly global stability plus containment in the
+menu. For a stable $S$, containment in the cut is just the two order
+bounds by \eqref{order} and polarization.
+\end{proof}
+
+\section{Specializations and checks}
+
+\paragraph{The original reduction.}
+For finite strict responsive quotas, discard individually unacceptable
+contracts first. For positive quota $q$, the test at an endpoint
+fails precisely when at least $q$ better incident contracts are picked
+by their opposite endpoints. An arc from $x$ points to a member of
+a full roster of better contracts: a chosen incident roster has size
+at most $q$ and can exclude $x$ only in this way. At quota one, these
+are exactly the arcs to preferred alternatives. An edge fails exactly when one endpoint has a better option
+that ranks that endpoint first, as in IDUA \cite[Definitions 4--5]{gny}.
+In the balanced complete unit case with one edge per pair, joint
+acceptance means singleton lists: an unmatched buyer and seller would
+block in $X$. Conversely singleton lists imply full acceptance.
+
+For clarity, the cycles then agree with \cite[Definition 6]{gny}.
+In a shortest directed cycle, consecutive arcs cannot use the same
+agent, by transitivity. Nor can two nonconsecutive arcs $e\to f$ and
+$g\to h$ use the same agent: either $h$ ranks above $e$ or $f$ above
+$g$, giving a shortcut. A two-cycle is impossible since distinct
+edges share at most one endpoint. Thus the cycle alternates through
+distinct buyers and distinct sellers. Conversely each such preference
+cycle gives a directed cycle.
+
+\newpage\paragraph{Running the test.} For finite $X$, at most $|X|$ strict rounds are possible. A simultaneous
+round uses two aggregate choices and at most $2|U|$ further aggregate
+queries if testing only current contracts. The graph need not be
+constructed to test uniqueness.
+
+Every contract rejected from a proposal set fails the corresponding
+test, since re-inserting it leaves that proposal set unchanged.
+The converse fails even after symmetrizing. Lehmann's update \cite[Section 7.1, (2)]{leh} deletes
+$C(U)\setminus D(C(U))$. Even adding its mirror need not suffice:
+take unit contracts $ax,ay,bx$ with $a$ preferring $y$ and $x$
+preferring $b$. Every incident contract is acceptable. Both sides
+pick $\{ay,bx\}$, so neither update deletes anything. Our test deletes
+$ax$, even though neither side proposed it.
+
+\paragraph{Two witnesses need not coincide.}
+Take three unit buyers and three unit sellers. Each row lists all
+acceptable partners in decreasing order:
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\text{buyer}&\text{sellers}&\text{seller}&\text{buyers}\\ \hline
+1&1,3,2&1&3,1\\
+2&2,3&2&1,3,2\\
+3&3,2,1&3&2,1,3
+\end{array}
+\]
+The diagonal gives each buyer a first choice; the shift
+$(1,2),(2,3),(3,1)$ gives each seller a first choice. Both are
+stable. Contract $(1,3)$ is wanted by buyer 1 at the shift and by
+seller 3 at the diagonal. Yet if $(1,3)$ trades, seller 1 must have
+buyer 3 to avoid a block by $(1,1)$. Then buyer 3 and seller 2
+block, whether or not seller 2 has buyer 2.
+
+\paragraph{No finite cycle is not enough.}
+Place agents at the integers, buyers at even sites, sellers at odd
+sites. Adjacent agents can trade; each accepts either neighbor and
+strictly prefers the right one, with quota one. Each of the two
+alternating perfect matchings is stable: on every omitted edge its right
+endpoint already has its first choice. Their union is the whole
+line, so there are no deletions. Every edge points only to the next
+edge on the right. No directed cycle exists, but the entire graph
+has no sink. Even finite incident lists do not repair the finite-cycle
+criterion.
+
+\paragraph{Why not arbitrary bundle orders?}
+With one buyer and one seller let $X=\{x,y,z\}$. Rank bundles above
+the empty bundle in the orders $\{y\},\{x\}$ for the buyer and
+$\{y,z\},\{x\}$ for the seller, placing every unlisted nonempty
+bundle below the empty bundle. The outcome $\{x\}$ is stable:
+the buyer never takes $z$ and the seller will not take $y$ alone
+against $x$. Yet $D(X)=\{y,z\}$, so the buyer test deletes $x$.
+Strict rationalization by itself cannot replace substitutes.
+
+\paragraph{The bound is conditional.}
+Take two contracts $x,y$ with one buyer who accepts both and a
+unit seller ranking $y$ above $x$. Then $T(\{x\})=\{x,y\}$ but
+$T(\{x,y\})=\{y\}$. Thus $T$ need not be monotone on the power set.
+The smaller menu here fails the hypothesis of \eqref{bound}.
+
+\paragraph{Rejections can need infinite evidence.}
+Let one buyer take every offered ordinary contract, and also a
+special contract if offered with only finitely many ordinary ones.
+Shrinking preserves acceptance. The only possible deletion of
+rejected items removes the special contract without affecting any
+ordinary one, so set IRC holds. If the seller takes everything,
+the first round deletes the special contract on a countably infinite
+ordinary menu, although no finite submarket would delete it.
+
+\newpage\section{Relation to earlier proofs}
+
+The one-to-one graph reduction goes back to Balinski and Ratier
+\cite{br}. In \cite[Appendix A, Lemmas $3'$ and 4 and Theorem $1'$]{gny},
+rows and columns of the reduced digraph supply the two stable
+matchings. Their argument uses a longest path to rule out a
+nontrivial acyclic normal form. Here there need not be a single top entry or a longest path. The set $R$ in the proof of
+Theorem~\ref{main} instead supplies a whole subgraph without a sink.
+This argument uses only locality and the two endpoint tests and
+does not require a finite witness roster.
+The same authors' later constrained-enumeration paper \cite{later} treats
+many-to-one markets. Here a contract is tested against a whole
+opposite-side choice. We first prove persistence of rejections along
+chains, then recover the stable witnesses from the two terminal picks.
+The graph enters only after this step.
+
+\paragraph{Interval reduction is not new.}
+Bonifacio et al.\ \cite[Section 3, Theorem 1 in the working paper]{cycles}
+start with two Blair-comparable stable matchings. They prune lists
+of acceptable partner sets and restore mutual acceptability. Their
+result identifies the stable interval in the reduced profile. Their
+enumeration uses the two DA extremes, substitutes and the law of
+aggregate demand. Theorem~\ref{interval} gives a different derivation
+of the interval conclusion for a contract menu: it tests additions
+at the two opposite endpoints and recovers both picks by IRC, without
+editing bundle orders. It does not identify the two reduced profiles
+as lists. Conversely the fixed-menu equation itself supplies the
+endpoints. For the full interval our algorithm takes no stable
+matching as input; \eqref{bound} protects every fixed menu even under
+partial deletions. Cycles certify nonuniqueness, not feasible
+rotations or a way of enumerating all stable outcomes.
+
+Existence and the comparison of stable extremes are known results,
+not novelty claims. Danilov and Koshevoy \cite[Sections 5--6]{dk}
+use semi-stable pairs and a transfinite improvement process.
+Danilov and Shamkanov \cite{d} use desirability maps (our $W_E$)
+and apply Knaster--Tarski to their composition, whose fixed points
+represent individual stable systems. Lemma~\ref{shield} is choice
+calculus, not a new stability principle. In contrast, a fixed point
+of \eqref{test} represents an interval. The stable extremes already let one
+compare outcomes for uniqueness. They also explain why the unions in
+\eqref{witness} can be attained. What needs a separate argument is
+that a \emph{single shrinking menu}, with arbitrary partial deletions
+and intersections, computes precisely their cross-side willingness
+intersection, with the stated graph criterion. Our proof does not
+invoke the stable lattice or compute its extremes first. We make no
+priority claim for this method or for the known existence theorem.
+
+\paragraph{Two other uses of cycles.}
+Manasero and Neme \cite[Section 3 and Appendix A]{mn} apply
+preference reduction to quantile stable matchings. Bansal,
+Bhattacharya and Khare \cite{bbk} use acyclicity conditions on
+choice correspondences for existence. In Theorem~\ref{main}
+existence requires no graph condition. Acyclicity tests
+\emph{uniqueness} on an endogenously reduced menu, and only in
+the finite version.
+
+\newpage\section{Verification boundary}
+The portable \texttt{Key.lean} (Lean 4.36.0 with Mathlib) proves the
+claims below. The incident relations satisfy its \texttt{LocalTo}
+hypothesis because only an agent's own contracts affect its choice.
+The main theorem includes set blocking; cycles are positive-length
+closed walks. The interval statement uses the two opposite
+comparisons explicitly. Their translation to a single order, the
+agent aggregation, ordinal scheduling, quota specialization and
+examples are on paper. Lean proves existence by generated closure
+and Zorn, not by a termination bound for an implementation.
+
+\medskip
+\noindent\begin{tabular}{@{}ll@{}}
+\hline
+Claim & Lean declaration in \texttt{Pruning}\\ \hline
+History and preservation & \texttt{guard\_limit}, \texttt{restriction}\\
+Existence and order & \texttt{exists\_normal}, \texttt{greatest}\\
+Set-blocking main result & \texttt{set\_normal\_form}\\
+Finite graph criterion & \texttt{finite\_cycles}\\
+Fixed menus and cuts & \texttt{fixed\_pair}, \texttt{recover\_cut}, \texttt{interval\_iff}\\
+\hline
+\end{tabular}
+
+\medskip\noindent
+Exhausting all contracting three-item tables under substitutes and set IRC gives 35 choices, hence 1,225 ordered markets
+and 4,363 reachable menu occurrences. For each market it compares
+the entire stable family after every reachable batch, enumerates
+all fixed menus, and checks the cycle test by repeated sink removal.
+It separately checks the finite examples, including the failure
+with complements.
+
+\small\begin{thebibliography}{10}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{br} M. Balinski and G. Ratier.
+Of stable marriages and graphs, and strategy and polytopes.
+\emph{SIAM Review} 39 (1997), 575--604.
+\bibitem{bbk} V. Bansal, M. Bhattacharya and O. Khare.
+Stable matchings with choice correspondences under acyclicity.
+arXiv:2603.23038 (2026).
+\bibitem{cycles} A. G. Bonifacio, N. Juarez, P. Neme and J. Oviedo.
+Cycles to compute the full set of many-to-many stable matchings.
+\emph{Mathematical Social Sciences} 117 (2022), 20--29.
+Working paper: RedNIE 99, Section 3, pp.~6--9.
+\bibitem{d} V. Danilov and D. Shamkanov. A short way to stability.
+arXiv:2511.16104v2 (2026).
+\bibitem{dk} V. I. Danilov and G. A. Koshevoy.
+Stable sets of contracts in two-sided markets.
+arXiv:2108.06786 (2021).
+\bibitem{gny} G. Z. Gutin, P. R. Neary and A. Yeo.
+Unique stable matchings. \emph{Games and Economic Behavior}
+141 (2023), 529--547. doi:10.1016/j.geb.2023.07.010.
+\bibitem{later} G. Z. Gutin, P. R. Neary and A. Yeo.
+Finding all stable matchings with assignment constraints.
+\emph{Games and Economic Behavior} 148 (2024), 244--263.
+\bibitem{hk} J. W. Hatfield and S. D. Kominers.
+Contract design and stability in many-to-many matching.
+\emph{Games and Economic Behavior} 101 (2017), 78--97.
+\bibitem{leh} D. Lehmann. Revealed preferences for matching with contracts.
+arXiv:1908.08823v2 (2020).
+\bibitem{mn} P. Manasero and P. Neme.
+A characterization of quantile stable matchings in many-to-many markets.
+arXiv:2610.23282 (2026).
+\end{thebibliography}
+\end{document}

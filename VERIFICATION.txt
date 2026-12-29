@@ -1,0 +1,28 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Pruning.guard_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.exists_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.confluence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.link_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.two_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.blocking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.finite_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.recover_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.fixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.interval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruning.set_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+three contracts: 35 rules; 1225 ordered markets; 4363 reachable menu instances
+full square stable: 1 menus: 1 survivors: 4
+split witnesses stable: 3 menus: 1 survivors: 8
+unit square stable: 1 menus: 4 survivors: 2
+unproposed stable: 1 menus: 2 survivors: 2
+complements: stable x deleted; all regression checks passed
+exit=0
