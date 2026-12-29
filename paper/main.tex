@@ -19,21 +19,23 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A contract can be attractive to a buyer at one stable outcome and to
-its seller at another. We show that exactly the contracts with these
-two witnesses survive a bilateral deletion procedure. This gives a
-many-to-many answer to the uniqueness question of Gutin, Neary and Yeo
-for stability against sets of new contracts under substitutes and
-set-form irrelevance of rejected contracts. Every intermediate market
-has the original stable outcomes. Uniqueness is equivalent both to
-joint acceptance of the entire normal form and, in finite markets, to
-acyclicity of its rejection graph. For arbitrary contract sets the exact
-condition is that every nonempty induced subgraph has a sink. We give
-another proof of known stable existence. Unlike reductions that
-start from two computed stable outcomes, the procedure finds the
-greatest fixed menu directly. The other fixed menus encode stable
-intervals. No law of aggregate demand or finite rejection witnesses
-are needed. We make no priority claim.
+Motivated by Gutin, Neary and Yeo's one-to-one uniqueness theorem
+and Sadler's subsequent many-to-many normal-form characterization,
+we study bilateral contract choice under substitutes and set-form
+irrelevance of rejected contracts. A contract survives our deletion
+procedure exactly when it has a buyer-side willingness witness at
+one stable outcome and a seller-side witness at another, possibly the
+same outcome. Every intermediate market has the original stable
+outcomes. Uniqueness is equivalent to joint acceptance of the normal
+form and, for finite menus, absence of directed cycles in its rejection
+graph. For arbitrary contract sets the graph criterion is that every
+nonempty induced subgraph has a sink. We give an independent proof of
+known stable existence. The procedure finds the greatest fixed menu
+under arbitrary exhaustive batch orders; smaller fixed menus encode
+stable intervals, a conclusion known in preference models. No law of
+aggregate demand or finite rejection witnesses are needed. We distinguish
+our formulation from Sadler's model and make no claim of priority or
+of a strict generalization.
 \end{abstract}
 
 \section{Which part of the one-to-one theorem survives?}
@@ -47,13 +49,19 @@ discussing many-to-one markets, they ask:
 Thus, if and how our uniqueness result carries over to many-to-many
 matching markets is an open problem.
 \end{quote}
-They explicitly leave the stability convention open. We take the
-contract notion of Hatfield and Kominers \cite{hk}, including the
-possibility of several contracts between the same two agents.
-This specifies a domain for the open-ended question, not a claim
-about all definitions of the core. The answer has two parts. A list must collapse to
-an acceptable \emph{roster}, not a singleton. And the comparisons
-that matter are rejections, not all rankings of pairs of partners.
+They explicitly leave the stability convention open.
+Sadler \cite[Section 4, Proposition 2]{sadler} has since obtained a
+necessary and sufficient uniqueness condition in a finite network-formation
+model, including two-sided many-to-many markets. Thus the general
+direction of the 2023 question already has an answer in that setting.
+We study a contract-choice formulation motivated by Hatfield and
+Kominers \cite{hk}, allowing several contracts between the same
+two agents and arbitrary contract sets. Our stability condition uses
+sets of new contracts, and our two axioms are substitutes and set
+IRC. We do not identify this model with Sadler's or claim a strict
+generalization. In our criterion, the surviving menu is jointly
+accepted as a \emph{roster}, not necessarily a singleton, and its
+rejection graph, rather than the raw partner rankings, tests uniqueness.
 
 For example, put two buyers and two sellers on a complete square,
 with quota two and all partners acceptable. At each corner rank the
@@ -436,6 +444,66 @@ opposite-side choice. We first prove persistence of rejections along
 chains, then recover the stable witnesses from the two terminal picks.
 The graph enters only after this step.
 
+\subsection*{Comparison with Sadler (2026)}
+Sadler's published paper \cite{sadler} directly extends the
+Gutin--Neary--Yeo normal-form approach to many-to-many matching.
+The overlap in uniqueness conclusions is substantive, not merely
+terminological. We distinguish the two formulations as follows.
+
+\paragraph{Model assumptions.}
+Sadler studies a finite simple graph of feasible links without
+payoff externalities, potentially without two sides. His payoff
+conditions include rank consistency (higher-ranked neighbors can
+replace lower-ranked ones) and quasi-concavity in links (diminishing
+returns to adding a neighbor); the uniqueness result in Proposition 2
+uses strict preferences. Here the primitives are bilateral contracts
+and contracting choices over offered sets, with substitutes and set
+IRC. Our set model permits infinite sets and several contracts between
+the same two agents; it does not specify a utility or rank order.
+We do not analyze one-sided networks or assert an implication between
+the full sets of assumptions.
+
+\paragraph{Stability.}
+In Sadler's model, stability excludes a profitable unilateral link
+severance and a profitable new link for both endpoints, each of
+which may also discard one existing neighbor. Here individual
+rationality requires each side to choose the entire outcome; a
+nonempty set of new contracts blocks if both choices from the
+expanded offer include the new set. Substitutes give the singleton
+test in our model. This does not establish equivalence to
+Sadler's stability test for arbitrary utilities or to other core notions.
+
+\paragraph{Deletion.}
+Sadler uses aspiration sets (optimal potential neighbors) and
+consolation sets (neighbors who aspire to link with a player).
+His algorithm records links already assigned to the included set
+$I$, rules out links in $O$, and retains undetermined links in $U$,
+conditioning subsequent choices on included links.
+Our algorithm has one shrinking contract menu, with the two
+willingness tests against opposite-side picks as in \eqref{test}.
+It does not commit contracts to a separate included set.
+The terminal menu $N$ retains the jointly accepted roster as well
+as contracts with separate willingness witnesses. We do not identify
+$N$ with Sadler's undetermined set or claim the deletion sequences
+coincide.
+
+\paragraph{Conclusions.}
+Sadler's uniqueness characterization states that an empty undetermined
+set yields one stable graph; in the strict-preference setting,
+a nonempty bipartite undetermined graph yields two distinct stable
+graphs (Proposition 2). Thus his result gives the two-sided
+many-to-many uniqueness test in his model and has applications
+beyond two-sided markets. In our model the test is full acceptance
+of $N$ by both sides, equivalently the sink condition in
+Theorem~\ref{main}. Our proofs establish the two-witness description,
+preservation under arbitrary exhaustive partial deletions and chain
+intersections, the distinction between finite cycles and sinks for
+infinite sets, and the correspondence between fixed menus and stable
+intervals. These are features of the present contract formulation,
+not a priority claim or a proof that its results strictly contain
+Sadler's. Stable existence, stable extremes, and interval reduction
+have other established proofs as discussed below.
+
 \paragraph{Interval reduction is not new.}
 Bonifacio et al.\ \cite[Section 3, Theorem 1 in the working paper]{cycles}
 start with two Blair-comparable stable matchings. They prune lists
@@ -478,6 +546,7 @@ existence requires no graph condition. Acyclicity tests
 the finite version.
 
 \newpage\section{Verification boundary}
+This AI-assisted independent preprint has not been peer reviewed.
 The portable \texttt{Key.lean} (Lean 4.36.0 with Mathlib) proves the
 claims below. The incident relations satisfy its \texttt{LocalTo}
 hypothesis because only an agent's own contracts affect its choice.
@@ -533,6 +602,9 @@ Finding all stable matchings with assignment constraints.
 \bibitem{hk} J. W. Hatfield and S. D. Kominers.
 Contract design and stability in many-to-many matching.
 \emph{Games and Economic Behavior} 101 (2017), 78--97.
+\bibitem{sadler} E. Sadler. Classical matching via network formation.
+\emph{Journal of Economic Theory} 236 (2026), 106208.
+doi:10.1016/j.jet.2026.106208.
 \bibitem{leh} D. Lehmann. Revealed preferences for matching with contracts.
 arXiv:1908.08823v2 (2020).
 \bibitem{mn} P. Manasero and P. Neme.

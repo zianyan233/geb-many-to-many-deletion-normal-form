@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint and the original problem source."
+message: "Please cite the preprint, the original problem source, and Sadler (2026), doi:10.1016/j.jet.2026.106208, for the preceding many-to-many uniqueness characterization."
 title: "A deletion normal form for many-to-many matching"
 type: software
 authors:
